@@ -11,15 +11,15 @@ const practiceHighlights = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-stone/60 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
+    <section id="about" className="overflow-x-clip bg-stone/60 py-16 sm:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Image Frame */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
           <div className="relative rounded-[1.5rem] border border-sand bg-white p-3 shadow-[0_18px_48px_rgba(28,27,25,0.07)]">
             <div className="overflow-hidden rounded-[1.125rem] bg-stone">
@@ -51,7 +51,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
           <p className="text-xs font-semibold tracking-[0.2em] text-brass uppercase">
             About the Practice

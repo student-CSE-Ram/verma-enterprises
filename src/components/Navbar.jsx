@@ -100,16 +100,16 @@ export default function Navbar({ onRequestQuote }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
+      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
         scrolled
           ? 'border-b border-sand bg-ivory/95 shadow-[0_8px_30px_rgba(28,27,25,0.06)] backdrop-blur-md'
           : 'border-b border-sand/70 bg-ivory/90 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 lg:px-8">
         <a
           href="#home"
-          className="group flex min-w-0 items-center gap-3 rounded-lg py-1"
+          className="group flex min-w-0 items-center gap-2.5 rounded-lg py-1 sm:gap-3"
         >
           <span
             aria-hidden="true"
@@ -118,10 +118,10 @@ export default function Navbar({ onRequestQuote }) {
             PV
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-display text-lg font-semibold leading-tight tracking-tight text-charcoal sm:text-xl">
+            <span className="block truncate font-display text-base font-semibold leading-tight tracking-tight text-charcoal sm:text-xl">
               {siteConfig.brandName}
             </span>
-            <span className="block truncate text-[11px] font-medium tracking-[0.16em] text-slate-warm uppercase">
+            <span className="block truncate text-[10px] font-medium tracking-[0.12em] text-slate-warm uppercase sm:text-[11px] sm:tracking-[0.16em]">
               False Ceiling &amp; Interiors
             </span>
           </span>

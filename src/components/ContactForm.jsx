@@ -207,8 +207,8 @@ export default function ContactForm({
   );
 
   return (
-    <section id="contact" className="bg-ivory py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section id="contact" className="overflow-x-clip bg-ivory py-16 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.2em] text-brass uppercase">
             Contact &amp; Consultation
@@ -221,9 +221,9 @@ export default function ContactForm({
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-12 lg:items-start">
           {/* Contractor Business Information Card */}
-          <aside className="rounded-3xl bg-charcoal p-7 text-ivory shadow-[0_24px_60px_rgba(28,27,25,0.12)] sm:p-9 lg:col-span-5">
+          <aside className="min-w-0 rounded-3xl bg-charcoal p-5 text-ivory shadow-[0_24px_60px_rgba(28,27,25,0.12)] sm:p-9 lg:col-span-5">
             <p className="text-xs font-semibold tracking-[0.18em] text-brass-light uppercase">
               Contractor Details
             </p>
@@ -240,7 +240,7 @@ export default function ContactForm({
                   className="mt-0.5 h-5 w-5 shrink-0 text-brass-light"
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs font-semibold tracking-[0.12em] text-ivory/60 uppercase">
                     Primary Location
                   </dt>
@@ -257,7 +257,7 @@ export default function ContactForm({
                     className="mt-0.5 h-5 w-5 shrink-0 text-brass-light"
                     aria-hidden="true"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <dt className="text-xs font-semibold tracking-[0.12em] text-ivory/60 uppercase">
                       Phone &amp; WhatsApp
                     </dt>
@@ -279,7 +279,7 @@ export default function ContactForm({
                     className="mt-0.5 h-5 w-5 shrink-0 text-brass-light"
                     aria-hidden="true"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <dt className="text-xs font-semibold tracking-[0.12em] text-ivory/60 uppercase">
                       Email
                     </dt>
@@ -376,7 +376,7 @@ export default function ContactForm({
           </aside>
 
           {/* Enquiry Form */}
-          <div className="rounded-3xl border border-sand bg-white p-6 shadow-[0_18px_50px_rgba(28,27,25,0.06)] sm:p-9 lg:col-span-7">
+          <div className="min-w-0 rounded-3xl border border-sand bg-white p-5 shadow-[0_18px_50px_rgba(28,27,25,0.06)] sm:p-9 lg:col-span-7">
             <p className="text-xs font-medium text-slate-warm">
               Fields marked <span aria-hidden="true" className="font-bold text-brass">*</span>{' '}
               are required.
@@ -391,13 +391,13 @@ export default function ContactForm({
                   className="mt-0.5 h-4 w-4 shrink-0 text-brass"
                   aria-hidden="true"
                 />
-                <span>
+                <span className="min-w-0 break-words">
                   Supabase environment variables are not configured in this environment yet. Add{' '}
-                  <code className="rounded bg-white px-1.5 py-0.5 text-xs">
+                  <code className="rounded bg-white px-1.5 py-0.5 text-xs break-all">
                     VITE_SUPABASE_URL
                   </code>{' '}
                   and{' '}
-                  <code className="rounded bg-white px-1.5 py-0.5 text-xs">
+                  <code className="rounded bg-white px-1.5 py-0.5 text-xs break-all">
                     VITE_SUPABASE_PUBLISHABLE_KEY
                   </code>{' '}
                   to enable live database submission.
@@ -413,7 +413,7 @@ export default function ContactForm({
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 {/* Full Name (required) */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-fullName`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"
@@ -449,7 +449,7 @@ export default function ContactForm({
                 </div>
 
                 {/* Phone Number (required) */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-phone`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"
@@ -486,7 +486,7 @@ export default function ContactForm({
                 </div>
 
                 {/* Email Address (optional) */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-email`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"
@@ -521,7 +521,7 @@ export default function ContactForm({
                 </div>
 
                 {/* Service Required */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-service`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"
@@ -549,7 +549,7 @@ export default function ContactForm({
                 </div>
 
                 {/* Project Location (optional) */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-location`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"
@@ -570,7 +570,7 @@ export default function ContactForm({
                 </div>
 
                 {/* Approximate Budget (optional) */}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`${formId}-budget`}
                     className="mb-1.5 block text-xs font-semibold tracking-[0.1em] text-charcoal uppercase"

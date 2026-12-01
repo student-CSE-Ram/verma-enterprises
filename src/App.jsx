@@ -136,7 +136,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      <div className="min-h-screen bg-ivory text-charcoal">
+      <div className="min-h-screen overflow-x-clip bg-ivory text-charcoal">
         <Navbar onRequestQuote={focusContactForm} />
 
         <main id="main-content" tabIndex={-1} className="outline-none">

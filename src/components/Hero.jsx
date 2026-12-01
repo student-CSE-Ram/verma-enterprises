@@ -11,22 +11,22 @@ export default function Hero({ onRequestConsultation, siteSettings = siteConfig 
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-sand bg-ivory"
+      className="relative overflow-x-clip border-b border-sand bg-ivory"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-5 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         {/* Editorial Text Column */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          className="min-w-0 lg:col-span-6"
         >
-          <p className="inline-flex items-center gap-2 rounded-full border border-brass/30 bg-brass-soft px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-brass uppercase">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{siteConfig.roleTitle}</span>
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-brass/30 bg-brass-soft px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-brass uppercase sm:px-3.5 sm:text-xs sm:tracking-[0.14em]">
+            <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{siteConfig.roleTitle}</span>
           </p>
 
-          <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.06] tracking-tight text-charcoal sm:text-5xl lg:text-[3.75rem]">
+          <h1 className="mt-5 font-display text-[2.125rem] font-semibold leading-[1.08] tracking-tight text-charcoal sm:mt-6 sm:text-5xl lg:text-[3.75rem]">
             Transforming Spaces Into Timeless Experiences.
           </h1>
 
@@ -95,7 +95,7 @@ export default function Hero({ onRequestConsultation, siteSettings = siteConfig 
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          className="min-w-0 lg:col-span-6"
         >
           <div className="relative rounded-[1.75rem] border border-sand bg-white p-2.5 shadow-[0_24px_60px_rgba(28,27,25,0.08)] sm:p-3.5">
             <div className="overflow-hidden rounded-[1.25rem] bg-stone">

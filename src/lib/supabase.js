@@ -1,21 +1,35 @@
 import { createClient } from '@supabase/supabase-js';
 
 function normalizeSupabaseUrl(raw) {
-  const trimmed = raw?.trim() || '';
-  if (!trimmed) return '';
+  const cleaned = (raw || '')
+    .trim()
+    .replace(/^['"`\u2018-\u201F]+|['"`\u2018-\u201F]+$/g, '')
+    .replace(/[\r\n\t\s]+/g, '');
+  if (!cleaned) return '';
   try {
-    return new URL(trimmed).origin;
+    return new URL(cleaned).origin;
   } catch {
-    return trimmed.replace(/\/+$/, '');
+    return cleaned.replace(/\/+$/, '');
   }
 }
 
+function normalizeSupabaseKey(raw) {
+  return (raw || '')
+    .trim()
+    .replace(/^['"`\u2018-\u201F]+|['"`\u2018-\u201F]+$/g, '')
+    .replace(/[\r\n\t\s]+/g, '');
+}
+
 const supabaseUrl = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL);
-const supabasePublishableKey =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() || '';
+const supabasePublishableKey = normalizeSupabaseKey(
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+);
+const hasInvalidEnvChars =
+  /[^\x21-\x7E]/.test(supabaseUrl) ||
+  /[^\x21-\x7E]/.test(supabasePublishableKey);
 
 export const isSupabaseConfigured = Boolean(
-  supabaseUrl && supabasePublishableKey
+  supabaseUrl && supabasePublishableKey && !hasInvalidEnvChars
 );
 
 export const supabase = isSupabaseConfigured
@@ -138,20 +152,36 @@ export async function fetchPublishedProjects() {
  * ========================================================================== */
 
 export async function signInOwner(email, password) {
+  if (hasInvalidEnvChars) {
+    return {
+      ok: false,
+      error:
+        'Supabase environment variables contain invalid characters (such as quotes or masked bullets). Re-paste clean values in Vercel and redeploy.',
+    };
+  }
   if (!supabase) {
     return { ok: false, error: 'Supabase is not configured yet.' };
   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
-    password,
-  });
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
 
-  if (error) {
-    return { ok: false, error: error.message || 'Invalid credentials.' };
+    if (error) {
+      return { ok: false, error: error.message || 'Invalid credentials.' };
+    }
+
+    return { ok: true, session: data.session };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err?.message ||
+        'Network request failed. Check VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Vercel.',
+    };
   }
-
-  return { ok: true, session: data.session };
 }
 
 export async function signOutOwner() {

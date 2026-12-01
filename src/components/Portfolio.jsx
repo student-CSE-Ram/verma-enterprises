@@ -129,8 +129,8 @@ export default function Portfolio({
   };
 
   return (
-    <section id="projects" className="bg-stone/55 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section id="projects" className="overflow-x-clip bg-stone/55 py-16 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-sand pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.2em] text-brass uppercase">

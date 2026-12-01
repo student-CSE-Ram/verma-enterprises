@@ -56,8 +56,8 @@ export default function Footer({
   );
 
   return (
-    <footer className="border-t border-white/10 bg-charcoal text-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+    <footer className="overflow-x-clip border-t border-white/10 bg-charcoal text-ivory">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-5 sm:py-16 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Summary & Connect Icons */}
           <div className="lg:col-span-4">

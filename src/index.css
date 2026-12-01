@@ -27,6 +27,15 @@
     line-height: 1.6;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  code {
+    overflow-wrap: anywhere;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -90,7 +99,11 @@ dialog::backdrop {
 
 /* Form field :user-invalid styling with :is() fallback safety */
 .field-control {
+  display: block;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 0.75rem;
   border: 1px solid #d9d0c1;
   background-color: #ffffff;

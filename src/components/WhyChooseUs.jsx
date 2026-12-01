@@ -82,8 +82,8 @@ const processSteps = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-choose-us" className="bg-charcoal py-20 text-ivory sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section id="why-choose-us" className="overflow-x-clip bg-charcoal py-16 text-ivory sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
         {/* Why Choose Us Pillars */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
